@@ -1,0 +1,51 @@
+  else if (gameState === 'INSTRUCTIONS') {
+    if (mouseX > width / 2 - 100 && mouseX < width / 2 + 100 && mouseY > 480 && mouseY < 520) {
+      gameState = 'MENU';
+    }
+  } 
+  else if (gameState === 'PLAY') {
+    for (let panel of solarPanels) {
+      if (mouseX > panel.x && mouseX < panel.x + 80 && mouseY > panel.y && mouseY < panel.y + 30) {
+        if (panel.charge > 20) {
+          energy = min(100, energy + panel.charge * 0.4);
+          panel.charge = 0;
+          credits += 10;
+        }
+      }
+    }
+    
+    if (mouseX > 560 && mouseX < 760 && mouseY > 550 && mouseY < 585) {
+      if (credits >= 30) {
+        water = min(100, water + 25);
+        credits -= 30;
+      }
+    }
+  } 
+  else if (gameState === 'GAMEOVER') {
+    if (mouseX > width / 2 - 100 && mouseX < width / 2 + 100 && mouseY > 420 && mouseY < 470) {
+      resetGame();
+      gameState = 'PLAY';
+    }
+  }
+}
+
+function resetGame() {
+  score = 0;
+  credits = 100;
+  energy = 100;
+  water = 100;
+  techLevel = 1;
+  gameTimer = 0;
+  
+  for (let crop of crops) {
+    crop.stage = 0;
+    crop.timer = random(100, 200);
+  }
+  for (let panel of solarPanels) {
+    panel.charge = 0;
+  }
+}
+
+
+
+
